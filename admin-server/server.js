@@ -12,6 +12,7 @@
  *   GITHUB_REPO         optional  default "iziahruiz/maid-lifestyle-website"
  *   GITHUB_BRANCH       optional  default "main"
  *   RENDER_DEPLOY_HOOK  optional  the public site's Deploy Hook URL (redeploys after each change)
+ *   PUBLIC_SITE_URL     optional  the public website address, e.g. https://maidlifestyle.com (for photo thumbnails)
  *   SESSION_SECRET      optional  random string; if unset one is generated at startup
  */
 "use strict";
@@ -33,8 +34,13 @@ const IMG_DIR = "assets/img/uploads";
 const CATS = ["kitchen", "bathroom", "living", "bedroom", "deep", "beforeafter"];
 const SIDES = ["before", "after"]; // Before & After photos go in the left (before) or right (after) column
 const SESSION_HOURS = 12;
+// Public website address (thumbnails on the upload page load from it). Must be an https origin.
+const SITE_URL = (() => {
+  try { const u = new URL(process.env.PUBLIC_SITE_URL || "https://maid-lifestyle.onrender.com"); if (u.protocol !== "https:") throw 0; return u.origin; }
+  catch { console.warn("WARNING: PUBLIC_SITE_URL is not a valid https address — using the default."); return "https://maid-lifestyle.onrender.com"; }
+})();
 const MAX_BODY = 8 * 1024 * 1024; // 8 MB JSON (two resized JPEGs)
-const PAGE = fs.readFileSync(path.join(__dirname, "page.html"), "utf8");
+const PAGE = fs.readFileSync(path.join(__dirname, "page.html"), "utf8").replace("__PUBLIC_SITE_URL__", SITE_URL + "/");
 
 if (PASSWORD.length < 12) console.warn("WARNING: ADMIN_PASSWORD missing or shorter than 12 characters — logins are disabled.");
 if (!TOKEN) console.warn("WARNING: GITHUB_TOKEN missing — uploads are disabled.");
@@ -77,7 +83,7 @@ const SEC_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
   "Cache-Control": "no-store",
-  "Content-Security-Policy": "default-src 'self'; img-src 'self' blob: data: https://maid-lifestyle.onrender.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; form-action 'self'",
+  "Content-Security-Policy": "default-src 'self'; img-src 'self' blob: data: " + SITE_URL + "; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; form-action 'self'",
 };
 function send(res, code, body, type = "application/json") {
   res.writeHead(code, { "Content-Type": type, ...SEC_HEADERS });
