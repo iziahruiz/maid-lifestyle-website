@@ -310,3 +310,15 @@ a.contact-card:hover{border-color:var(--green-500);box-shadow:var(--shadow-sm);t
 .save-card__pct small{font-size:1.3rem;font-weight:600;margin-left:4px}
 .save-card h3{font-size:1.5rem;margin-bottom:6px}
 .save-card p{margin:0;color:inherit;opacity:.85}
+
+/* Before & After: befores left column, afters right column */
+.ba-head{display:none}
+.gallery.ba-mode{columns:auto;display:grid;max-width:760px;margin:0 auto;grid-template-columns:1fr 1fr;gap:16px 18px;grid-auto-flow:row dense;align-items:start}
+.gallery.ba-mode a{margin:0}
+.gallery.ba-mode a[data-side="before"]{grid-column:1}
+.gallery.ba-mode a[data-side="after"]{grid-column:2}
+.gallery.ba-mode a img{aspect-ratio:3/4;object-fit:cover}
+.gallery.ba-mode .ba-head{display:block;grid-row:1;text-align:center;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:#fff;border-radius:14px;padding:10px 0;letter-spacing:.04em}
+.gallery.ba-mode .ba-head--before{grid-column:1;background:#7a6a58}
+.gallery.ba-mode .ba-head--after{grid-column:2;background:var(--green-700)}
+@media (max-width:640px){.gallery.ba-mode{gap:10px}.gallery.ba-mode a figcaption{display:none}}
