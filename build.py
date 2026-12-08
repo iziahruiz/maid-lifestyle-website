@@ -283,15 +283,21 @@ def services():
         dl = lambda r: "<dl>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a,b in r) + "</dl>"
         return f'''<div class="price-card reveal"><header><span class="icon" style="background:rgba(255,255,255,.12);color:#fff">{I[icon]}</span><h3>{title}</h3></header>
 <div class="price-cols"><div class="price-col"><h4>Standard Cleaning</h4>{dl(rows_std)}</div><div class="price-col"><h4>Deep Cleaning</h4>{dl(rows_deep)}</div></div></div>'''
-    apt = table("Apartment Cleaning","building",[("Studio / 1 Bedroom","$95"),("2 Bedroom","$125"),("3 Bedroom","$155")],[("Studio / 1 Bedroom","$175"),("2 Bedroom","$220"),("3 Bedroom","$275")])
-    house = table("House Cleaning","home",[(f"{n} Bedroom",p) for n,p in zip(range(1,7),["$120","$145","$175","$210","$250","$300"])],[(f"{n} Bedroom",p) for n,p in zip(range(1,7),["$175","$220","$275","$340","$420","$500"])])
+    # Prices from Shana's price sheet (ranges; final price confirmed with the free estimate)
+    APT_STD  = ["$90–$160", "$120–$200", "$180–$300"]
+    APT_DEEP = ["$180–$240", "$190–$300", "$240–$380"]
+    HOME_STD  = ["$120–$160", "$140–$180", "$185–$250", "$250–$320", "$320–$400", "$400–$500"]
+    HOME_DEEP = ["$130–$250", "$180–$360", "$250–$500", "$350–$650", "$450–$800", "$550–$900"]
+    apt_rows = ["Studio / 1 Bedroom", "2 Bedroom", "3 Bedroom"]
+    apt = table("Apartment Cleaning","building",list(zip(apt_rows, APT_STD)),list(zip(apt_rows, APT_DEEP)))
+    house = table("Multifamily Homes","home",[(f"{n} Bedroom",p) for n,p in zip(range(1,7),HOME_STD)],[(f"{n} Bedroom",p) for n,p in zip(range(1,7),HOME_DEEP)])
     jump = "".join(f'<a class="btn btn--ghost" style="min-height:44px;padding:10px 18px" href="#{s["key"]}">{e(s["title"])}</a>' for s in SERVICES)
     body = page_hero("Our Cleaning Services","Cleaning Services for Every Space","Residential, deep, move-in/move-out, apartment turnover, real estate and trash-out services — all with the same attention to detail.","kitchen-gray") + f'''
-<section class="section" style="padding-bottom:0"><div class="container"><div class="btn-row" style="justify-content:center">{jump}<a class="btn btn--ghost" style="min-height:44px;padding:10px 18px" href="#save">Recurring Discounts</a><a class="btn btn--ghost" style="min-height:44px;padding:10px 18px" href="#pricing">Starting Prices</a></div></div></section>
+<section class="section" style="padding-bottom:0"><div class="container"><div class="btn-row" style="justify-content:center">{jump}<a class="btn btn--ghost" style="min-height:44px;padding:10px 18px" href="#save">Recurring Discounts</a><a class="btn btn--ghost" style="min-height:44px;padding:10px 18px" href="#pricing">Pricing</a></div></div></section>
 <section class="section" style="padding-top:20px"><div class="container">{rows}</div></section>
 {savings_section()}
 <section class="section section--cream" id="pricing" style="scroll-margin-top:90px"><div class="container">
- <div class="head center reveal"><span class="eyebrow">Starting Prices</span><h2>Simple, Upfront Pricing</h2><p class="lead">Free estimates available. Final pricing is confirmed after we learn about your space.</p></div>
+ <div class="head center reveal"><span class="eyebrow">Pricing</span><h2>Simple, Upfront Pricing</h2><p class="lead">Price ranges depend on the size and condition of your space. Free estimates available — your exact price is confirmed before we start.</p></div>
  <div class="grid grid-2">{apt}{house}</div>
  <div class="grid grid-2" style="margin-top:26px">
   <div class="note reveal"><strong>Trash-Out Services — starting at $350+.</strong> Pricing is based on the amount of items to be removed, size and condition of the property, and labor hours required.</div>
@@ -412,7 +418,7 @@ def pm():
  <p class="lead">Keep your properties clean, presentable, and ready for their next residents. Maid Lifestyle provides cleaning solutions for apartment turnovers, vacant units, rental properties, and real estate preparation.</p>
  {ck(["Vacant apartment cleaning","Move-out cleaning & move-in preparation","Unit turnover cleaning","Rental property cleaning","Real estate listing & showing prep","Trash-out services","Flexible scheduling for management teams"])}
  <a class="btn btn--primary" href="#inquiry">Request a Commercial Cleaning Quote</a></div>
- <div class="split__media reveal">{img("hall-bath","Apartment bathroom cleaned and ready for the next resident", size="lg")}<div class="card-float"><strong>Studio – 3 BR</strong><span>Apartment cleaning starts at $95 · deep cleans from $175</span></div></div>
+ <div class="split__media reveal">{img("hall-bath","Apartment bathroom cleaned and ready for the next resident", size="lg")}<div class="card-float"><strong>Studio – 3 BR</strong><span>Apartment cleaning from $90 · deep cleans from $180</span></div></div>
 </div></section>
 <section class="section section--cream"><div class="container"><div class="head center reveal"><span class="eyebrow">Who We Serve</span><h2>Built for Property Professionals</h2></div>
 <div class="grid grid-3">{"".join(f'<article class="feature reveal" style="display:flex;gap:16px;align-items:center"><div class="icon">{I[i]}</div><h3 style="margin:0;font-size:1.35rem">{t}</h3></article>' for i,t in who)}</div></div></section>
