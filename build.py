@@ -7,7 +7,7 @@ Output: the .html files in this folder (upload the whole folder to your host).
 import json, html, os, datetime
 
 # ============================ SETTINGS ============================
-SITE_URL = ""          # e.g. "https://www.maidlifestylecleaning.com"  (no trailing slash) — needed for canonical/QR/sitemap
+SITE_URL = "https://maidlifestyle.com"          # e.g. "https://www.maidlifestylecleaning.com"  (no trailing slash) — needed for canonical/QR/sitemap
 SERVICE_AREA = "Goose Creek, SC (29445)"      # e.g. "Goose Creek, Summerville & the Greater Charleston, SC area"
 PHONE = "854-274-4871"
 EMAIL = "themaidlifestylecompany@gmail.com"
