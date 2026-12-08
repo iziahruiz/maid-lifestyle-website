@@ -116,6 +116,7 @@
           var a = document.createElement("a");
           a.href = "assets/img/uploads/" + p.id + "-lg.jpg";
           a.dataset.cat = String(p.cat || "").split(" ").filter(function (c) { return cats.indexOf(c) > -1; }).join(" ");
+          if (a.dataset.cat.split(" ").indexOf("beforeafter") > -1) a.dataset.side = p.side === "before" ? "before" : "after";
           var fig = document.createElement("figure"); fig.style.margin = "0";
           var img = document.createElement("img");
           img.src = "assets/img/uploads/" + p.id + "-sm.jpg"; img.alt = String(p.alt || "Space cleaned by Maid Lifestyle"); img.loading = "lazy"; img.decoding = "async";
@@ -131,6 +132,12 @@
   function initGallery() {
   if (gal) {
     var items = Array.prototype.slice.call(gal.querySelectorAll("a"));
+    /* Before & After view: befores in the left column, afters in the right */
+    ["before", "after"].forEach(function (side) {
+      var h = document.createElement("div"); h.className = "ba-head ba-head--" + side;
+      h.textContent = side === "before" ? "Before" : "After";
+      gal.insertBefore(h, gal.firstChild);
+    });
     var empty = document.getElementById("gallery-empty");
     document.querySelectorAll(".filters button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -141,6 +148,7 @@
           var on = f === "all" || a.dataset.cat.split(" ").indexOf(f) > -1;
           a.classList.toggle("hidden", !on); if (on) shown++;
         });
+        gal.classList.toggle("ba-mode", f === "beforeafter");
         if (empty) empty.hidden = shown > 0;
         gal.hidden = shown === 0;
       });

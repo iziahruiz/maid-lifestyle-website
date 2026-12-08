@@ -31,6 +31,7 @@ const GH = process.env.GITHUB_API || "https://api.github.com";
 const DATA_PATH = "assets/data/gallery-uploads.json";
 const IMG_DIR = "assets/img/uploads";
 const CATS = ["kitchen", "bathroom", "living", "bedroom", "deep", "beforeafter"];
+const SIDES = ["before", "after"]; // Before & After photos go in the left (before) or right (after) column
 const SESSION_HOURS = 12;
 const MAX_BODY = 8 * 1024 * 1024; // 8 MB JSON (two resized JPEGs)
 const PAGE = fs.readFileSync(path.join(__dirname, "page.html"), "utf8");
@@ -197,10 +198,14 @@ const server = http.createServer(async (req, res) => {
       if (!lg || !sm) return send(res, 400, { error: "That file couldn't be read as a photo." });
       const caption = clean(b.caption, 140);
       if (caption.length < 3) return send(res, 400, { error: "Please add a short description." });
-      const cats = Array.isArray(b.categories) ? [...new Set(b.categories.filter((c) => CATS.includes(c)))] : [];
+      const raw = Array.isArray(b.categories) ? b.categories : [];
+      const side = raw.find((c) => SIDES.includes(c)) || null;
+      const cats = [...new Set(raw.map((c) => (SIDES.includes(c) ? "beforeafter" : c)).filter((c) => CATS.includes(c)))];
       if (!cats.length) return send(res, 400, { error: "Pick at least one category." });
       const id = new Date().toISOString().slice(0, 10) + "-" + crypto.randomBytes(4).toString("hex");
+      if (cats.includes("beforeafter") && !side) return send(res, 400, { error: "For Before & After, choose Before or After." });
       const entry = { id, alt: caption, cat: cats.join(" "), added: new Date().toISOString() };
+      if (side) entry.side = side;
       await commitChange(`Add photo: ${caption}`, (gallery) => {
         gallery.unshift(entry);
         return { files: [{ path: `${IMG_DIR}/${id}-lg.jpg`, base64: lg }, { path: `${IMG_DIR}/${id}-sm.jpg`, base64: sm }], result: entry };
