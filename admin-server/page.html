@@ -85,7 +85,7 @@ select:focus{outline:none;border-color:var(--g5);box-shadow:0 0 0 4px rgba(61,15
 </main>
 <script>
 "use strict";
-const SITE = "https://maid-lifestyle.onrender.com/";
+const SITE = "__PUBLIC_SITE_URL__";
 const $ = (s) => document.querySelector(s);
 const api = async (method, url, body) => {
   const r = await fetch(url, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });

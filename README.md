@@ -58,6 +58,7 @@ Render environment variables for the uploader (set in the Render dashboard — n
 | `ADMIN_PASSWORD` | Shana's password, 12+ characters |
 | `GITHUB_TOKEN` | Fine-grained token: Repository access = **only** `maid-lifestyle-website`; Permissions → Contents = **Read and write** |
 | `RENDER_DEPLOY_HOOK` | Static site → Settings → Deploy Hook URL |
+| `PUBLIC_SITE_URL` | The public website address, e.g. `https://maid-lifestyle-website.onrender.com` or the custom domain |
 
 The original 30 photos are still listed in `GALLERY` in `build.py`. Only use the Before & After category for
 true matching before/after photos of the same job.
